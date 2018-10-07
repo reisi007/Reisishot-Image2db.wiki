@@ -30,3 +30,13 @@ select focallength || ' mm' as lensFocalLength
  count(*) as images
  from Image i left join Camera c on i.camera = c.id group by lensFocalLength order by Images DESC limit 10
 ```
+
+# Used lens for a specific camera per month
+```
+select strftime('%Y', captureDate) as year, strftime('%m', captureDate) as month, lens, count(*) as cnt
+from Image i
+where i.camera in (select id from Camera where model like "%**<CAMERA MODEL>**")
+  and year = '2018'
+group by year, month, lens
+order by year DESC, month DESC, cnt DESC, lens ASC
+```

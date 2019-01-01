@@ -7,9 +7,11 @@ where cnt >= 0
 ```
 # Number of photos for every lens
 ```
- select lens ,cnt from(
-	select lens, count(*) as cnt from Image group by lens having cnt > 3
-) order by cnt desc
+select lens,cnt
+from (
+       select lens, count(*) as cnt from Image group by lens having cnt > 1 and lens is not null
+     )
+order by cnt desc
 ```
 # Most used focus length (with crop factor!)
 ```

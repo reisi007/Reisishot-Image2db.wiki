@@ -26,6 +26,15 @@ select focallength || ' mm' as focalLength, count(*) as Count from (
 	select cast(round(focallength/5.0)*5 as INT) as focallength from image
 	) group by focallength order by Count DESC
 ```
+# Focus length grouped in 5mm intervals (with crop factor)
+7mm is rounded to 5mm and 8mm is rounded to 10mm.
+```sql
+select  realfocuslength, count(*) as cnt from (
+                                                  select cast(round(i.focalLength * c.cropfactor/5.0)*5 as INT) as realfocuslength, i.focalLength  from Image i join Camera c on i.Camera = c.id
+                                              ) group by realfocuslength order by cnt desc
+```
+
+
 # Most used focal length (ignoring crop factor)
 ```sql
 select focallength || ' mm' as lensFocalLength

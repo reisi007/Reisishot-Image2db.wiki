@@ -51,3 +51,10 @@ where i.camera in (select id from Camera where model like "%**<CAMERA MODEL>**")
 group by year, month, lens
 order by year DESC, month DESC, cnt DESC, lens ASC
 ```
+
+# Grouped by ISO speed rating
+```sql
+select iso as ISO, count(*) as 'Number of pictures'
+from Image
+group by ISO
+```

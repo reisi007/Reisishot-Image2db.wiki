@@ -58,3 +58,9 @@ select iso as ISO, count(*) as 'Number of pictures'
 from Image
 group by ISO
 ```
+
+# Aperture (with crop factor)
+```sql
+select round(i.av*c.cropfactor,1) as Blende, count(*) as "Anzahl Bilder" from Image i join Camera c on i.camera = c.id
+group by Blende
+```

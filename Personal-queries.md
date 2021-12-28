@@ -2,10 +2,11 @@
 
 ## Grouped by ISO speed rating
 ```sql
-select iso as ISO, count(*) as 'Number of pictures'
-from Image
-where camera in (select id
-                 from Camera
-                 where model NOT LIKE '%Power%')
-group by ISO
+SELECT iso AS iso, COUNT(*) AS 'Number of pictures'
+FROM image
+WHERE camera IN (SELECT id
+                 FROM camera
+                 WHERE model NOT LIKE '%Power%'
+                   AND model NOT LIKE 'realme%')
+GROUP BY iso
 ```
